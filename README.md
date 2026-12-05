@@ -14,3 +14,11 @@ node --test verify-release.test.mjs
 ```
 
 配備の照合に使う場合、有効版は配備先から、配信ファイルは利用者に配信されるURLから別々に取得し、ローカルに保存してから照合します。このサンプル自体は観測記録の取得元や第三者の配備を検証しません。
+
+## 版不一致の検証例
+
+配信ファイルは一致しますが、有効版が予定と異なるため、ツールはMISMATCHを報告して終了コード1で終了します。
+
+```sh
+node verify-release.mjs examples/expected.json examples/observed/deployment-mismatch.json examples/observed/assets
+```

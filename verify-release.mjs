@@ -46,7 +46,9 @@ export async function verifyRelease(expected, observedVersion, assetDirectory) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  try {
+  if (process.argv.length === 3 && ['--help', '-h'].includes(process.argv[2])) {
+    console.log("Usage: node verify-release.mjs EXPECTED_JSON OBSERVED_JSON ASSET_DIRECTORY\n版と保存済みファイルを照合します。");
+  } else try {
     if (process.argv.length !== 5) throw new Error('Usage: node verify-release.mjs EXPECTED_JSON OBSERVED_JSON ASSET_DIRECTORY');
     const [expected, observed] = await Promise.all(process.argv.slice(2, 4).map(async file => JSON.parse(await readFile(file, 'utf8'))));
     const report = await verifyRelease(expected, observed?.activeVersion, process.argv[4]);
